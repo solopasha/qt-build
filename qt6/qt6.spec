@@ -1,7 +1,7 @@
 Name: qt6
 # This version MUST remain in sync with Qt6 versions!
 Version: 6.12.1
-Release: 2%{?dist}
+Release: 3%{?dist}
 Summary: Qt6 meta package
 License: GPL-3.0-only
 URL:     https://getfedora.org/
@@ -211,6 +211,9 @@ echo "- Qt6 devel meta package" > %{buildroot}%{_docdir}/qt6-devel/README
 
 
 %changelog
+* Sun Dec 13 2026 Pavel Solovev <daron439@gmail.com> - 6.12.1-3
+- rebuilt
+
 * Wed Nov 25 2026 Pavel Solovev <daron439@gmail.com> - 6.12.1-2
 - rebuilt
 

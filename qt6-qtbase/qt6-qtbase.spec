@@ -44,7 +44,7 @@ BuildRequires: pkgconfig(libsystemd)
 Name:    qt6-qtbase
 Summary: Qt6 - QtBase components
 Version: 6.12.1
-Release: 2%{?dist}
+Release: 3%{?dist}
 
 License: LGPL-3.0-only OR GPL-3.0-only WITH Qt-GPL-exception-1.0
 Url:     http://qt-project.org/
@@ -52,6 +52,8 @@ Url:     http://qt-project.org/
 Source0: %{qt_module}-everywhere-src-%{version_no_tilde}.tar.xz
 %global  majmin %(echo %{version} | cut -d. -f1-2)
 
+Patch10:  https://github.com/qt/qtbase/commit/9f3a233a2.patch
+Patch11:  https://github.com/qt/qtbase/commit/11155d6187f823c091e67d388bf049401069aef0.patch
 
 # https://bugzilla.redhat.com/show_bug.cgi?id=1227295
 Source1: qtlogging.ini
@@ -198,11 +200,6 @@ Requires: %{name}-common = %{version}-%{release}
 %if 0%{?fedora} || 0%{?epel}
 %global ibase 1
 %endif
-
-Provides:      %{name} = %{majmin_ver_kf6}
-Provides:      %{name} = 6.11.2
-Provides:      %{name}%{?_isa} = %{majmin_ver_kf6}
-Provides:      %{name}%{?_isa} = 6.11.2
 
 %description
 Qt is a software toolkit for developing applications.
@@ -441,7 +438,7 @@ install -p -m644 -D %{SOURCE10} \
 sed -i \
   -e "s|@@NAME@@|%{name}|g" \
   -e "s|@@EPOCH@@|%{?epoch}%{!?epoch:0}|g" \
-  -e "s|@@VERSION@@|%{majmin_ver_kf6}|g" \
+  -e "s|@@VERSION@@|%{version}|g" \
   -e "s|@@EVR@@|%{?epoch:%{epoch:}}%{version}-%{release}|g" \
   %{buildroot}%{_rpmmacrodir}/macros.qt6-qtbase
 
@@ -947,6 +944,9 @@ make check -k ||:
 %{_qt6_datadir}/wayland/protocols/
 
 %changelog
+* Sun Dec 13 2026 Pavel Solovev <daron439@gmail.com> - 6.12.1-3
+- rebuilt
+
 * Wed Nov 25 2026 Pavel Solovev <daron439@gmail.com> - 6.12.1-2
 - add liburing
 
